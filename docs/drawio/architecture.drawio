@@ -38,7 +38,7 @@
   <mxGeometry x="326" y="300" width="418" height="60" as="geometry" />
 </mxCell>
 
-        <mxCell id="service-box" value="EchoService&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;validates · caches · saves · echoes&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;MeterRegistry.counter(&quot;echo.messages&quot;).increment()&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+        <mxCell id="service-box" value="EchoService&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;validates · saves · echoes&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;MeterRegistry.counter(&quot;echo.messages&quot;).increment()&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
   <mxGeometry x="326" y="378" width="418" height="76" as="geometry" />
 </mxCell>
 
