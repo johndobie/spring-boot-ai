@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 980" role="img" aria-label="Architecture diagram: a developer's HTTP request flows through spring-boot-ai's controller, service, and repository layers into Postgres. Inside the same process, the service increments a Micrometer counter that Prometheus scrapes from the actuator endpoint every 5 seconds. Grafana queries Prometheus and the developer views the resulting dashboard in a browser. spring-boot-ai, Postgres, Prometheus, and Grafana all run together inside one Docker Compose network. Separately, GitHub Actions builds and verifies the Docker image from the Dockerfile on every push, independent of the running stack.">
+  <title>spring-boot-ai — system architecture</title>
+  <style>
+    .bg { fill: #0b0e15; }
+    .box-title { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 700; fill: #eef1f7; }
+    .box-sub { font-family: -apple-system, "Segoe UI", sans-serif; font-weight: 400; fill: #98a3ba; }
+    .box-mono-sub { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 500; fill: #98a3ba; }
+    .pin-text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 600; fill: #eef1f7; }
+    .edge-label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 500; fill: #98a3ba; }
+    .region-label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 600; letter-spacing: 0.08em; fill: #98a3ba; }
+    .region-sub { font-family: -apple-system, "Segoe UI", sans-serif; fill: #98a3ba; }
+    .annotation { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 400; fill: #98a3ba; }
+    .eyebrow { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 700; letter-spacing: 0.12em; fill: #ff8449; }
+    .h1 { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 700; fill: #eef1f7; }
+
+    .surface { fill: #141a24; stroke: #3a4457; }
+    .surface-2 { fill: #10141f; stroke: #3a4457; }
+    .inner-surface { fill: #0b0e15; stroke: #2a3242; }
+    .boundary { fill: #10141f; stroke: #3a4457; stroke-dasharray: 2 6; stroke-linecap: round; }
+    .pin { fill: #141a24; stroke: #3a4457; }
+    .wire { stroke: #3a4457; fill: none; }
+    .grid-dot { fill: #2a3242; }
+
+    .flow-http-line { stroke: #ff8449; fill: none; }
+    .flow-http-fill { fill: #ff8449; }
+    .flow-data-line { stroke: #6f9dff; fill: none; }
+    .flow-data-fill { fill: #6f9dff; }
+    .flow-metrics-line { stroke: #ef6a5a; fill: none; }
+    .flow-metrics-fill { fill: #ef6a5a; }
+    .flow-viz-line { stroke: #f2b134; fill: none; }
+    .flow-viz-fill { fill: #f2b134; }
+    .flow-ci-line { stroke: #a79bff; fill: none; stroke-dasharray: 6 6; }
+    .flow-ci-fill { fill: #a79bff; }
+  </style>
+
+  <defs>
+    <pattern id="dotgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle class="grid-dot" cx="2" cy="2" r="1.1" opacity="0.55" />
+    </pattern>
+
+    <marker id="arrow-http" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="flow-http-fill" />
+    </marker>
+    <marker id="arrow-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="flow-data-fill" />
+    </marker>
+    <marker id="arrow-metrics" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="flow-metrics-fill" />
+    </marker>
+    <marker id="arrow-viz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="flow-viz-fill" />
+    </marker>
+    <marker id="arrow-ci" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="flow-ci-fill" />
+    </marker>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a4457" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1560" height="980" />
+  <rect x="0" y="0" width="1560" height="980" fill="url(#dotgrid)" />
+
+  <text x="40" y="40" class="eyebrow" font-size="13">SPRING-BOOT-AI · SYSTEM DIAGRAM</text>
+  <text x="40" y="72" class="h1" font-size="24">How a request becomes a metric</text>
+
+  <!-- CI satellite -->
+  <rect x="460" y="106" width="340" height="96" rx="12" class="surface" stroke-width="1.4" />
+  <text x="480" y="132" class="region-label" font-size="12">GITHUB ACTIONS</text>
+  <text x="480" y="152" class="box-mono-sub" font-size="13">① build &amp; test — ./gradlew build</text>
+  <text x="480" y="170" class="box-mono-sub" font-size="13">② docker build — verify image only</text>
+  <text x="480" y="188" class="region-sub" font-size="12">on every push &amp; pull request</text>
+
+  <path d="M 630 202 L 630 255 L 708 255 L 708 280" class="flow-ci-line" stroke-width="2.5" marker-end="url(#arrow-ci)" />
+  <text x="646" y="230" class="edge-label" font-size="12.5">docker build</text>
+  <rect x="650" y="282" width="116" height="28" rx="7" class="pin" stroke-width="1.2" />
+  <text x="708" y="301" class="pin-text" font-size="12.5" text-anchor="middle">Dockerfile</text>
+
+  <!-- Client -->
+  <rect x="40" y="496" width="200" height="150" rx="12" class="surface" stroke-width="1.4" />
+  <text x="60" y="530" class="box-title" font-size="18">Developer</text>
+  <text x="60" y="552" class="box-sub" font-size="12.5">host machine, outside</text>
+  <text x="60" y="568" class="box-sub" font-size="12.5">the compose network</text>
+  <text x="60" y="598" class="box-mono-sub" font-size="12">curl / browser</text>
+  <text x="60" y="620" class="box-mono-sub" font-size="12">localhost:8080 · :3000</text>
+
+  <!-- Docker compose boundary -->
+  <rect x="264" y="230" width="1180" height="560" rx="18" class="boundary" stroke-width="1.6" />
+  <text x="290" y="262" class="region-label" font-size="13">DOCKER COMPOSE NETWORK</text>
+  <text x="290" y="280" class="region-sub" font-size="12">docker-compose.yml · one command: docker compose up</text>
+
+  <!-- spring-boot-ai container -->
+  <rect x="300" y="310" width="470" height="424" rx="14" class="surface-2" stroke-width="1.4" />
+  <text x="322" y="340" class="box-title" font-size="19">spring-boot-ai</text>
+  <text x="322" y="360" class="box-mono-sub" font-size="12.5">spring-boot-starter-webmvc</text>
+  <rect x="640" y="320" width="108" height="28" rx="7" class="pin" stroke-width="1.2" />
+  <text x="694" y="339" class="pin-text" font-size="12" text-anchor="middle">:8080</text>
+
+  <rect x="326" y="380" width="418" height="60" rx="10" class="inner-surface" stroke-width="1.1" />
+  <text x="344" y="405" class="box-title" font-size="15">EchoController</text>
+  <text x="344" y="425" class="box-mono-sub" font-size="12">GET /v1/echo?message=…</text>
+
+  <rect x="326" y="458" width="418" height="76" rx="10" class="inner-surface" stroke-width="1.1" />
+  <text x="344" y="481" class="box-title" font-size="15">EchoService</text>
+  <text x="344" y="500" class="box-mono-sub" font-size="12">validates · saves · echoes</text>
+  <text x="344" y="520" class="annotation" font-size="11.5">↳ MeterRegistry.counter("echo.messages").increment()</text>
+
+  <rect x="326" y="552" width="418" height="60" rx="10" class="inner-surface" stroke-width="1.1" />
+  <text x="344" y="577" class="box-title" font-size="15">EchoMessageRepository</text>
+  <text x="344" y="597" class="box-mono-sub" font-size="12">Spring Data JPA</text>
+
+  <path d="M 535 440 L 535 458" class="wire" stroke-width="2" marker-end="url(#arrow-neutral)" />
+  <text x="550" y="453" class="edge-label" font-size="11.5">echo(message)</text>
+  <path d="M 535 534 L 535 552" class="wire" stroke-width="2" marker-end="url(#arrow-neutral)" />
+  <text x="550" y="547" class="edge-label" font-size="11.5">save(EchoMessage)</text>
+
+  <rect x="326" y="636" width="180" height="30" rx="7" class="pin" stroke-width="1.2" />
+  <text x="416" y="656" class="pin-text" font-size="11.5" text-anchor="middle">/actuator/prometheus</text>
+  <rect x="518" y="636" width="140" height="30" rx="7" class="pin" stroke-width="1.2" />
+  <text x="588" y="656" class="pin-text" font-size="11.5" text-anchor="middle">/actuator/health</text>
+
+  <!-- Postgres -->
+  <rect x="820" y="332" width="248" height="196" rx="14" class="surface-2" stroke-width="1.4" />
+  <path d="M 820 364 L 1068 364" class="wire" stroke-width="1.1" />
+  <text x="840" y="358" class="box-title" font-size="17">PostgreSQL 17</text>
+  <text x="840" y="388" class="box-mono-sub" font-size="12.5">echo_message</text>
+  <text x="840" y="406" class="box-sub" font-size="11.5">id · message · created_at</text>
+  <rect x="920" y="484" width="84" height="28" rx="7" class="pin" stroke-width="1.2" />
+  <text x="962" y="503" class="pin-text" font-size="12" text-anchor="middle">:5432</text>
+
+  <!-- Prometheus -->
+  <rect x="1120" y="272" width="270" height="150" rx="14" class="surface-2" stroke-width="1.4" />
+  <text x="1140" y="302" class="box-title" font-size="17">Prometheus</text>
+  <text x="1140" y="322" class="box-sub" font-size="12">pulls &amp; stores time series</text>
+  <text x="1140" y="340" class="box-mono-sub" font-size="12">scrape_interval: 5s</text>
+  <rect x="1140" y="366" width="84" height="28" rx="7" class="pin" stroke-width="1.2" />
+  <text x="1182" y="385" class="pin-text" font-size="12" text-anchor="middle">:9090</text>
+
+  <!-- Grafana -->
+  <rect x="1120" y="484" width="270" height="150" rx="14" class="surface-2" stroke-width="1.4" />
+  <text x="1140" y="514" class="box-title" font-size="17">Grafana</text>
+  <text x="1140" y="534" class="box-sub" font-size="12">"Spring Boot AI" dashboard</text>
+  <text x="1140" y="552" class="box-mono-sub" font-size="12">datasource: Prometheus</text>
+  <rect x="1140" y="578" width="84" height="28" rx="7" class="pin" stroke-width="1.2" />
+  <text x="1182" y="597" class="pin-text" font-size="12" text-anchor="middle">:3000</text>
+
+  <!-- Client -> Controller -->
+  <path d="M 240 548 C 280 520, 290 430, 326 408" class="flow-http-line" stroke-width="2.6" marker-end="url(#arrow-http)" />
+  <text x="256" y="490" class="edge-label" font-size="12.5">GET /v1/echo?message=…</text>
+  <text x="256" y="506" class="annotation" font-size="11.5">↩ 200 OK · EchoResponse</text>
+
+  <!-- Repository -> Postgres -->
+  <path d="M 744 588 C 780 560, 790 480, 820 436" class="flow-data-line" stroke-width="2.6" marker-end="url(#arrow-data)" />
+  <text x="756" y="532" class="edge-label" font-size="12">INSERT INTO</text>
+  <text x="756" y="548" class="edge-label" font-size="12">echo_message</text>
+
+  <!-- Prometheus -> actuator pin (drops clear of Postgres before sweeping left) -->
+  <path d="M 1200 422 C 1200 540, 1200 560, 1080 580 C 850 620, 650 640, 508 650" class="flow-metrics-line" stroke-width="2.6" marker-end="url(#arrow-metrics)" />
+  <text x="960" y="570" class="edge-label" font-size="12.5" text-anchor="middle">GET /actuator/prometheus — every 5s</text>
+
+  <!-- Prometheus -> Grafana -->
+  <path d="M 1255 422 L 1255 484" class="flow-viz-line" stroke-width="2.6" marker-end="url(#arrow-viz)" />
+  <text x="1268" y="458" class="edge-label" font-size="12">PromQL query</text>
+
+  <!-- Grafana -> Developer (view dashboard) -->
+  <path d="M 1130 580 C 900 840, 400 860, 150 646" class="flow-viz-line" stroke-width="2.6" marker-end="url(#arrow-viz)" />
+  <text x="640" y="852" class="edge-label" font-size="12.5" text-anchor="middle">open dashboard → localhost:3000</text>
+
+  <!-- Legend -->
+  <g transform="translate(40, 924)">
+    <line x1="0" y1="0" x2="22" y2="0" class="flow-http-line" stroke-width="3" />
+    <text x="30" y="4" class="region-sub" font-size="12">HTTP request/response</text>
+
+    <line x1="230" y1="0" x2="252" y2="0" class="flow-data-line" stroke-width="3" />
+    <text x="260" y="4" class="region-sub" font-size="12">Persistence</text>
+
+    <line x1="410" y1="0" x2="432" y2="0" class="flow-metrics-line" stroke-width="3" />
+    <text x="440" y="4" class="region-sub" font-size="12">Metrics scrape (5s)</text>
+
+    <line x1="630" y1="0" x2="652" y2="0" class="flow-viz-line" stroke-width="3" />
+    <text x="660" y="4" class="region-sub" font-size="12">Dashboard query &amp; view</text>
+
+    <line x1="880" y1="0" x2="902" y2="0" class="flow-ci-line" stroke-width="3" />
+    <text x="910" y="4" class="region-sub" font-size="12">CI build (build-time only)</text>
+  </g>
+</svg>

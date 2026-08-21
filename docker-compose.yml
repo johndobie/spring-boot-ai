@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: springbootai
+      POSTGRES_USER: springbootai
+      POSTGRES_PASSWORD: springbootai
+    ports:
+      - "5432:5432"
+    volumes:
+      - springbootai-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U springbootai"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  spring-boot-ai:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: springbootai
+      DB_USERNAME: springbootai
+      DB_PASSWORD: springbootai
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - springbootai-prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - spring-boot-ai
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - springbootai-grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  springbootai-postgres-data:
+  springbootai-prometheus-data:
+  springbootai-grafana-data:

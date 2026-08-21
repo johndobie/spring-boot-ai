@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" agent="spring-boot-ai" version="24.0.0">
+  <diagram name="Architecture" id="spring-boot-ai-architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="ci-box" value="GITHUB ACTIONS&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;① build &amp; test — ./gradlew build&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;② docker build — verify image only&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;on every push &amp; pull request&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5F6F8;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="460" y="26" width="340" height="96" as="geometry" />
+</mxCell>
+
+        <mxCell id="dockerfile-pin" value="Dockerfile" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+  <mxGeometry x="650" y="202" width="116" height="28" as="geometry" />
+</mxCell>
+
+        <mxCell id="e-ci-dockerfile" value="docker build" style="endArrow=block;html=1;strokeColor=#6A5CD6;strokeWidth=2.25;rounded=1;dashed=1;dashPattern=6 4;fontFamily=Consolas;fontSize=11;fontColor=#6A5CD6;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ci-box" target="dockerfile-pin">
+  <mxGeometry relative="1" as="geometry">
+  </mxGeometry>
+</mxCell>
+
+        <mxCell id="client-box" value="Developer&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;host machine, outside the compose network&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;curl / browser&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;localhost:8080 · :3000&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5F6F8;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="40" y="416" width="200" height="150" as="geometry" />
+</mxCell>
+
+        <mxCell id="boundary" value="DOCKER COMPOSE NETWORK&#10;docker-compose.yml · one command: docker compose up" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ECEEF3;strokeColor=#3A4457;dashed=1;dashPattern=2 6;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontColor=#5B6478;fontFamily=Consolas;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+  <mxGeometry x="264" y="150" width="1180" height="560" as="geometry" />
+</mxCell>
+
+        <mxCell id="app-box" value="spring-boot-ai&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;spring-boot-starter-webmvc&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ECEEF3;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="300" y="230" width="470" height="424" as="geometry" />
+</mxCell>
+
+        <mxCell id="port-8080" value=":8080" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+  <mxGeometry x="640" y="240" width="108" height="28" as="geometry" />
+</mxCell>
+
+        <mxCell id="controller-box" value="EchoController&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;GET /v1/echo?message=…&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="326" y="300" width="418" height="60" as="geometry" />
+</mxCell>
+
+        <mxCell id="service-box" value="EchoService&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;validates · caches · saves · echoes&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;MeterRegistry.counter(&quot;echo.messages&quot;).increment()&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="326" y="378" width="418" height="76" as="geometry" />
+</mxCell>
+
+        <mxCell id="repository-box" value="EchoMessageRepository&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;Spring Data JPA&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="326" y="472" width="418" height="60" as="geometry" />
+</mxCell>
+
+        <mxCell id="pin-prometheus-ep" value="/actuator/prometheus" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+  <mxGeometry x="326" y="556" width="180" height="30" as="geometry" />
+</mxCell>
+
+        <mxCell id="pin-health-ep" value="/actuator/health" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+  <mxGeometry x="518" y="556" width="140" height="30" as="geometry" />
+</mxCell>
+
+        <mxCell id="e-ctrl-svc" value="echo(message)" style="endArrow=block;html=1;strokeColor=#3A4457;strokeWidth=2.25;rounded=1;fontFamily=Consolas;fontSize=11;fontColor=#3A4457;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="controller-box" target="service-box">
+  <mxGeometry relative="1" as="geometry">
+  </mxGeometry>
+</mxCell>
+
+        <mxCell id="e-svc-repo" value="save(EchoMessage)" style="endArrow=block;html=1;strokeColor=#3A4457;strokeWidth=2.25;rounded=1;fontFamily=Consolas;fontSize=11;fontColor=#3A4457;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="service-box" target="repository-box">
+  <mxGeometry relative="1" as="geometry">
+  </mxGeometry>
+</mxCell>
+
+        <mxCell id="postgres-box" value="PostgreSQL 17&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;echo_message&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;id · message · created_at&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ECEEF3;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="820" y="252" width="248" height="196" as="geometry" />
+</mxCell>
+
+        <mxCell id="port-5432" value=":5432" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+  <mxGeometry x="920" y="404" width="84" height="28" as="geometry" />
+</mxCell>
+
+        <mxCell id="prometheus-box" value="Prometheus&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;pulls &amp; stores time series&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;scrape_interval: 5s&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ECEEF3;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="1120" y="192" width="270" height="150" as="geometry" />
+</mxCell>
+
+        <mxCell id="port-9090" value=":9090" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+  <mxGeometry x="1140" y="286" width="84" height="28" as="geometry" />
+</mxCell>
+
+        <mxCell id="grafana-box" value="Grafana&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;&quot;Spring Boot AI&quot; dashboard&lt;/font&gt;&#10;&lt;font color=&quot;#5B6478&quot; style=&quot;font-weight:normal;font-size:10.5px&quot;&gt;datasource: Prometheus&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ECEEF3;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+  <mxGeometry x="1120" y="404" width="270" height="150" as="geometry" />
+</mxCell>
+
+        <mxCell id="port-3000" value=":3000" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3A4457;fontColor=#161B26;fontFamily=Consolas;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+  <mxGeometry x="1140" y="498" width="84" height="28" as="geometry" />
+</mxCell>
+
+        <mxCell id="e-client-controller" value="GET /v1/echo?message=… / 200 OK" style="endArrow=block;html=1;strokeColor=#D1551F;strokeWidth=2.25;rounded=1;fontFamily=Consolas;fontSize=11;fontColor=#D1551F;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="client-box" target="controller-box">
+  <mxGeometry relative="1" as="geometry">
+  </mxGeometry>
+</mxCell>
+
+        <mxCell id="e-repo-postgres" value="INSERT INTO echo_message" style="endArrow=block;html=1;strokeColor=#2F5FC4;strokeWidth=2.25;rounded=1;fontFamily=Consolas;fontSize=11;fontColor=#2F5FC4;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="repository-box" target="postgres-box">
+  <mxGeometry relative="1" as="geometry">
+  </mxGeometry>
+</mxCell>
+
+        <mxCell id="e-prometheus-actuator" value="GET /actuator/prometheus — every 5s" style="endArrow=block;html=1;strokeColor=#A52F2F;strokeWidth=2.25;rounded=1;fontFamily=Consolas;fontSize=11;fontColor=#A52F2F;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="prometheus-box" target="pin-prometheus-ep">
+  <mxGeometry relative="1" as="geometry">
+    <Array as="points">
+      <mxPoint x="950" y="620" />
+    </Array>
+  </mxGeometry>
+</mxCell>
+
+        <mxCell id="e-prometheus-grafana" value="PromQL query" style="endArrow=block;html=1;strokeColor=#A97C14;strokeWidth=2.25;rounded=1;fontFamily=Consolas;fontSize=11;fontColor=#A97C14;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="prometheus-box" target="grafana-box">
+  <mxGeometry relative="1" as="geometry">
+  </mxGeometry>
+</mxCell>
+
+        <mxCell id="e-grafana-developer" value="open dashboard → localhost:3000" style="endArrow=block;html=1;strokeColor=#A97C14;strokeWidth=2.25;rounded=1;fontFamily=Consolas;fontSize=11;fontColor=#A97C14;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=1;entryY=0.9;entryDx=0;entryDy=0;" edge="1" parent="1" source="grafana-box" target="client-box">
+  <mxGeometry relative="1" as="geometry">
+    <Array as="points">
+      <mxPoint x="700" y="800" />
+    </Array>
+  </mxGeometry>
+</mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
