@@ -1,5 +1,8 @@
 # spring-boot-ai
 
+This code was generated to accompany this blog
+https://johndobie.com/blog/better-spring-boot-with-ai/
+
 A minimal Spring Boot service that echoes back a message and persists it to Postgres — observable through Prometheus and a ready-made Grafana dashboard. Built as a reference example of a well-instrumented, containerized Spring Boot service, following the [`spring-boot-conventions`](.claude/skills/spring-boot-conventions/SKILL.md) skill.
 
 ## Contents
